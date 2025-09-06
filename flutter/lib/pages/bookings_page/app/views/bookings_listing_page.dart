@@ -267,7 +267,7 @@ class _BookingsListingPageState extends ConsumerState<BookingsListingPage>
               padding: EdgeInsets.all(AppSpacing.md),
               child: Center(
                 child: CircularProgressIndicator(
-                  color: const Color(0xFF055c3a),
+                  color:  Color(0xFF055c3a),
                 ),
               ),
             );
