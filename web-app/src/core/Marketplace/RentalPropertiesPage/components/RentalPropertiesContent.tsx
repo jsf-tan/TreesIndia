@@ -211,11 +211,22 @@ export function RentalPropertiesContent({
     return (
       <div className="space-y-6">
         {/* Results Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold text-gray-900">
               {generateHeaderText()}
             </h2>
+          </div>
+
+          <div className="flex items-center space-x-4">
+            {/* List My Properties Button */}
+            <button
+              onClick={handleCreateProperty}
+              className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm font-medium"
+            >
+              <Plus className="w-4 h-4" />
+              <span>List My Properties</span>
+            </button>
           </div>
         </div>
 
@@ -245,57 +256,68 @@ export function RentalPropertiesContent({
     <div className="space-y-6">
       {/* Results Header */}
       <div className="relative">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold text-gray-900">
               {generateHeaderText()}
             </h2>
           </div>
 
-          {/* Sort Options */}
-          <div className="relative" ref={sortRef}>
-            <button
-              onClick={() => setIsSortOpen(!isSortOpen)}
-              className="flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all duration-200"
-            >
-              <ArrowUpDown className="w-4 h-4 text-gray-600" />
-              <span className="text-sm font-medium text-gray-700">
-                Sort by: {selectedSort}
-              </span>
-              <ChevronUp
-                className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${
-                  isSortOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
+          <div className="flex items-center space-x-4">
+            {/* Sort Options */}
+            <div className="relative" ref={sortRef}>
+              <button
+                onClick={() => setIsSortOpen(!isSortOpen)}
+                className="flex items-center space-x-2 px-4 py-2 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all duration-200"
+              >
+                <ArrowUpDown className="w-4 h-4 text-gray-600" />
+                <span className="text-sm font-medium text-gray-700">
+                  Sort by: {selectedSort}
+                </span>
+                <ChevronUp
+                  className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${
+                    isSortOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
 
-            {/* Dropdown Menu */}
-            {isSortOpen && (
-              <div className="absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-xl z-50 overflow-hidden">
-                <div className="py-1">
-                  {sortOptions.map((option) => (
-                    <div key={option.value} className="relative">
-                      <button
-                        onClick={() => {
-                          setSelectedSort(option.label);
-                          setIsSortOpen(false);
-                        }}
-                        className={`w-full px-4 py-3 text-left text-sm hover:bg-gray-50 flex items-center justify-between text-gray-700 transition-colors duration-150 ${
-                          selectedSort === option.label
-                            ? "bg-green-50 text-green-700 font-medium"
-                            : ""
-                        }`}
-                      >
-                        <span>{option.label}</span>
-                        {selectedSort === option.label && (
-                          <div className="w-2 h-2 bg-green-600 rounded-full"></div>
-                        )}
-                      </button>
-                    </div>
-                  ))}
+              {/* Dropdown Menu */}
+              {isSortOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded-lg shadow-xl z-50 overflow-hidden">
+                  <div className="py-1">
+                    {sortOptions.map((option) => (
+                      <div key={option.value} className="relative">
+                        <button
+                          onClick={() => {
+                            setSelectedSort(option.label);
+                            setIsSortOpen(false);
+                          }}
+                          className={`w-full px-4 py-3 text-left text-sm hover:bg-gray-50 flex items-center justify-between text-gray-700 transition-colors duration-150 ${
+                            selectedSort === option.label
+                              ? "bg-green-50 text-green-700 font-medium"
+                              : ""
+                          }`}
+                        >
+                          <span>{option.label}</span>
+                          {selectedSort === option.label && (
+                            <div className="w-2 h-2 bg-green-600 rounded-full"></div>
+                          )}
+                        </button>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+
+            {/* List My Properties Button */}
+            <button
+              onClick={handleCreateProperty}
+              className="flex items-center space-x-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm font-medium"
+            >
+              <Plus className="w-4 h-4" />
+              <span>List My Properties</span>
+            </button>
           </div>
         </div>
       </div>
@@ -377,24 +399,6 @@ export function RentalPropertiesContent({
       <div className="text-center text-sm text-gray-500 pt-4">
         Page {pagination?.page || 1} of {pagination?.total_pages || 1} • Total{" "}
         {pagination?.total || 0} properties found
-      </div>
-
-      {/* Right edge buttons like Quicklinks/Feedback */}
-      <div className="fixed top-1/2 right-0 transform -translate-y-1/2 z-50">
-        <div className="bg-white rounded-l-lg shadow-lg p-4 flex flex-col space-y-4">
-          {/* List My Properties Button - Always visible */}
-          <button
-            onClick={handleCreateProperty}
-            className="flex flex-col items-center space-y-1 p-2 hover:bg-gray-50 rounded transition-colors duration-200"
-          >
-            <div className="w-8 h-8 bg-green-600 rounded-lg flex items-center justify-center">
-              <Plus className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-xs text-gray-700 font-medium">
-              List My Properties
-            </span>
-          </button>
-        </div>
       </div>
     </div>
   );
