@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:trees_india/commons/components/text/app/views/custom_text_library.dart';
 import 'package:trees_india/commons/constants/app_colors.dart';
 import 'package:trees_india/commons/constants/app_spacing.dart';
+import 'package:trees_india/commons/services/phone_service.dart';
 import '../../../domain/entities/property_entity.dart';
 import 'property_image_carousel.dart';
 // import 'delete_confirmation_bottom_sheet.dart';
@@ -556,42 +557,60 @@ class PropertyDetailBottomSheet extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
 
           // Owner Name
-          const Text(
-            'Owner: Sourav Das',
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w500,
-              color: AppColors.brandNeutral800,
+          if (property.user != null && property.user!.name.isNotEmpty) ...[
+            Text(
+              'Owner: ${property.user!.name}',
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: AppColors.brandNeutral800,
+              ),
             ),
-          ),
-
-          const SizedBox(height: AppSpacing.md),
+            const SizedBox(height: AppSpacing.md),
+          ],
 
           // Call Button
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () {
-                // TODO: Implement phone call functionality
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.stateGreen600,
-                foregroundColor: AppColors.white,
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
-              icon: const Icon(Icons.phone, size: 18),
-              label: const Text(
-                'Call Owner +918617662584',
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+          if (property.user != null)
+            SizedBox(
+              width: double.infinity,
+              child: Builder(
+                builder: (context) => ElevatedButton.icon(
+                  onPressed: () async {
+                    if (property.user!.phone != null &&
+                        property.user!.phone!.isNotEmpty) {
+                      final bool callInitiated =
+                          await PhoneService.makePhoneCall(
+                        property.user!.phone!,
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Phone number not available'),
+                          backgroundColor: Colors.orange,
+                        ),
+                      );
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.stateGreen600,
+                    foregroundColor: AppColors.white,
+                    padding:
+                        const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  icon: const Icon(Icons.phone, size: 18),
+                  label: Text(
+                    'Call Owner ${property.user!.phone}',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
         ],
       ),
     );
