@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:trees_india/commons/components/text/app/views/custom_text_library.dart';
 import 'package:trees_india/commons/constants/app_colors.dart';
 import 'package:trees_india/commons/constants/app_spacing.dart';
+import 'package:trees_india/commons/services/phone_service.dart';
 import 'package:trees_india/pages/profile_page/app/views/menu_pages/my_vendor_profiles/app/views/widgets/vendor_image_carousel.dart';
 import 'package:trees_india/pages/profile_page/app/views/menu_pages/my_vendor_profiles/domain/entities/vendor_entity.dart';
 
@@ -293,24 +294,59 @@ class VendorProfileDetailsBottomSheet extends StatelessWidget {
           // Call Button
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton.icon(
-              onPressed: () {
-                // TODO: Implement phone call functionality
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.stateGreen600,
-                foregroundColor: AppColors.white,
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
+            child: Builder(
+              builder: (context) => ElevatedButton.icon(
+                onPressed: () async {
+                  if (vendor.contactPersonPhone.isNotEmpty) {
+                    final bool callInitiated = await PhoneService.makePhoneCall(
+                      vendor.contactPersonPhone,
+                    );
+
+                    if (context.mounted) {
+                      String message;
+                      Color backgroundColor;
+
+                      if (callInitiated) {
+                        message = 'Calling ${vendor.vendorName}...';
+                        backgroundColor = Colors.green;
+                      } else {
+                        message =
+                            'Unable to make phone call. This feature requires a real device with phone capability.';
+                        backgroundColor = Colors.orange;
+                      }
+
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(message),
+                          backgroundColor: backgroundColor,
+                          duration: const Duration(seconds: 3),
+                        ),
+                      );
+                    }
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Phone number not available'),
+                        backgroundColor: Colors.orange,
+                      ),
+                    );
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.stateGreen600,
+                  foregroundColor: AppColors.white,
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(8),
+                  ),
                 ),
-              ),
-              icon: const Icon(Icons.phone, size: 18),
-              label: Text(
-                'Call ${vendor.contactPersonPhone}',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+                icon: const Icon(Icons.phone, size: 18),
+                label: Text(
+                  'Call ${PhoneService.formatPhoneNumber(vendor.contactPersonPhone)}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ),
