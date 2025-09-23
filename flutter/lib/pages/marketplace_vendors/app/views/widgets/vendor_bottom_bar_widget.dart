@@ -60,7 +60,9 @@ class VendorBottomBarWidget extends StatelessWidget {
             child: _BottomBarButton(
               icon: Icons.tune,
               title: 'Filters',
-              subtitle: _getFilterCount() > 0 ? '${_getFilterCount()} applied' : 'All vendors',
+              subtitle: _getFilterCount() > 0
+                  ? '${_getFilterCount()} applied'
+                  : 'All vendors',
               onTap: () {
                 VendorFiltersBottomSheetWidget.show(
                   context,
@@ -78,7 +80,8 @@ class VendorBottomBarWidget extends StatelessWidget {
   int _getFilterCount() {
     int count = 0;
     if (filters.businessType != null) count++;
-    if (filters.services != null && filters.services!.isNotEmpty) count += filters.services!.length;
+    if (filters.services != null && filters.services!.isNotEmpty)
+      count += filters.services!.length;
     if (filters.location != null && filters.location!.isNotEmpty) count++;
     if (filters.city != null && filters.city!.isNotEmpty) count++;
     if (filters.state != null && filters.state!.isNotEmpty) count++;
@@ -133,6 +136,8 @@ class _BottomBarButton extends StatelessWidget {
                   B3Regular(
                     text: subtitle,
                     color: AppColors.brandNeutral600,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
